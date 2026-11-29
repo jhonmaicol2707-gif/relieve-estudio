@@ -20,15 +20,14 @@
 
     /* Mensaje que sale escrito en WhatsApp. {producto} se sustituye por el producto del botón (data-producto). */
     mensajes: {
-      blackfriday: "Hola, Kelvara. Quiero saber el precio de Black Friday de: {producto}.",
+      lanzamiento: "Hola, Kelvara. Quiero saber el precio de: {producto}.",
       navidad: "Hola, Kelvara. Busco un regalo de Navidad: {producto}. ¿Qué precio tiene?",
-      general: "Hola, Kelvara. Quiero saber los precios de Black Friday de la selección."
+      general: "Hola, Kelvara. Quiero saber los precios de la selección."
     },
 
     /* Fechas reales de la temporada (hora local del visitante). La cuenta atrás va a la siguiente que no haya
        pasado; el día de la fecha dice "Hoy"; cuando pasan todas, desaparece. Nada de cronómetros que se reinician. */
     calendario: [
-      { nombre: "Black Friday", fecha: "2026-11-27" },
       { nombre: "Navidad", fecha: "2026-12-25" }
     ],
 

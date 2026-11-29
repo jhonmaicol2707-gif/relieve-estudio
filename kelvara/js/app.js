@@ -15,7 +15,7 @@
     var literal = el.getAttribute("data-mensaje");
     if (literal) return literal;
     var producto = el.getAttribute("data-producto");
-    var plantilla = mensajes[el.getAttribute("data-tipo") || "blackfriday"] || mensajes.blackfriday || "";
+    var plantilla = mensajes[el.getAttribute("data-tipo") || "lanzamiento"] || mensajes.lanzamiento || "";
     if (!producto) return mensajes.general || "";
     return plantilla.replace("{producto}", producto);
   }

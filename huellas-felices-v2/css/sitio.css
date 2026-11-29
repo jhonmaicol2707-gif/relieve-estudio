@@ -500,3 +500,11 @@ em { font-style: normal; }
   .boton--principal:hover::after { animation: none; }
   body { transition: none; }
 }
+
+/* Tableta: el menú cabe en una sola línea */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .nav { white-space: nowrap; }
+  .nav__menu { gap: .95rem; font-size: .86rem; }
+  .nav__menu .boton { font-size: .86rem; padding-inline: 1rem; }
+}
+@media (min-width: 720px) and (max-width: 767px) { .marca__huella { flex: none; } .nav__menu { gap: .65rem; font-size: .82rem; } .nav__menu .boton { padding-inline: .8rem; } }

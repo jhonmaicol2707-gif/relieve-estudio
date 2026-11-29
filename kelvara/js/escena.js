@@ -1,6 +1,6 @@
 /* escena.js — Kelvara · escena "kelvin" (nueva, sobre el motor de la skill).
  *
- * Idea: la caja negra del Black Friday. Miles de puntos forman un cubo y, mientras pasan los textos del relato,
+ * Idea: la caja negra de los lanzamientos. Miles de puntos forman un cubo y, mientras pasan los textos del relato,
  * se despiezan en las siluetas 3D de las categorías del año (plegable, auriculares, reloj, consola, gafas).
  * En el cierre de Navidad los mismos puntos caen como nieve y se cierran en una caja de regalo.
  *

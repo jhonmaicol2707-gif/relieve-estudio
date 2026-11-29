@@ -1,5 +1,5 @@
 /* sitio.css — VISTA: diseño de Kelvara (proyecto de muestra).
- * Concepto: de 6.500 K a 2.700 K. Acto I (Black Friday): tinta + acento voltaje. Acto II (Navidad): papel + brasa.
+ * Concepto: de 6.500 K a 2.700 K. Acto I (lanzamientos): tinta + acento voltaje. Acto II (Navidad): papel + brasa.
  * Pareja tipográfica: Archivo variable (expandida en titulares) + IBM Plex Mono (voz técnica).
  */
 
@@ -13,7 +13,7 @@
 
 /* ============================================================ 1. Tokens */
 :root {
-  /* Acto I · Black Friday · 6.500 K */
+  /* Acto I · Lanzamientos · 6.500 K */
   --fondo: #07080A;
   --superficie: #111317;
   --superficie-2: #171A1F;
@@ -447,3 +447,12 @@ html[data-tema="navidad"] .regalo__para { color: #A8261A; }   /* brasa más oscu
   .seleccion__desliza span { animation: none; }
   body { transition: none; }
 }
+
+/* Tableta: el menú cabe en una sola línea */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .nav { white-space: nowrap; }
+  .nav__temp { display: none; }
+  .nav__menu { gap: .85rem; font-size: .84rem; }
+  .nav__menu .boton { font-size: .84rem; padding-inline: .9rem; }
+}
+@media (min-width: 720px) and (max-width: 819px) { .nav__menu .boton .ico { display: none; } }
