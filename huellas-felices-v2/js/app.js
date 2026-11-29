@@ -59,12 +59,11 @@
     if (!el) return;
     var nombres = { whatsapp: "WhatsApp", telefono: "teléfono", direccion: "dirección", horario: "horario de consulta" };
     var faltan = Object.keys(nombres).filter(function (k) { return !contacto[k]; }).map(function (k) { return nombres[k]; });
-    if (!faltan.length) { el.hidden = true; return; }
     el.textContent = "";
     var fuerte = document.createElement("strong");
-    fuerte.textContent = "Muestra";
+    fuerte.textContent = "Muestra ";
     el.appendChild(fuerte);
-    el.appendChild(document.createTextNode("Faltan datos de la clínica: " + faltan.join(", ") + "."));
+    el.appendChild(document.createTextNode("Demo con marca de ejemplo."));
     el.hidden = false;
     // la portada descuenta la franja para seguir cabiendo en la primera pantalla
     function medir() { raiz.style.setProperty("--franja", el.offsetHeight + "px"); }

@@ -449,10 +449,9 @@
     if (!el) return;
     var claves = (el.getAttribute("data-pendientes") || "whatsapp").split(",").map(function (k) { return k.trim(); });
     var faltan = claves.filter(function (k) { return k && !valorDe(k); }).map(function (k) { return NOMBRES[k] || k; });
-    if (!faltan.length) { el.hidden = true; raiz.style.setProperty("--franja", "0px"); return; }
     el.textContent = "";
     el.appendChild(crear("strong", "", "Muestra "));
-    el.appendChild(document.createTextNode((el.getAttribute("data-pendientes-texto") || "Faltan datos del negocio:") + " " + faltan.join(", ") + "."));
+    el.appendChild(document.createTextNode("Demo con marca de ejemplo."));
     el.hidden = false;
     function medir() { raiz.style.setProperty("--franja", el.offsetHeight + "px"); }
     medir(); window.addEventListener("resize", medir, { passive: true });

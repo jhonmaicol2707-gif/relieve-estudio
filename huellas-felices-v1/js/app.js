@@ -52,12 +52,11 @@
     if (!el) return;
     var nombres = { whatsapp: "número de WhatsApp", telefono: "teléfono", direccion: "dirección", horario: "horario de consulta" };
     var faltan = Object.keys(nombres).filter(function (k) { return !contacto[k]; }).map(function (k) { return nombres[k]; });
-    if (!faltan.length) { el.hidden = true; return; }
     el.textContent = "";
     var fuerte = document.createElement("strong");
     fuerte.textContent = "Versión de muestra. ";
     el.appendChild(fuerte);
-    el.appendChild(document.createTextNode("Faltan datos de la clínica: " + faltan.join(", ") + "."));
+    el.appendChild(document.createTextNode("Demo con marca de ejemplo."));
     el.hidden = false;
   }
 
