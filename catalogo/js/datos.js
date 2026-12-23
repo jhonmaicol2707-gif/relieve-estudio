@@ -10,9 +10,10 @@ window.CATALOGO = {
   categorias: ["Todas", "Salud", "Servicios", "Comida y belleza", "Tiendas", "Software", "Inmobiliario"],
 
   fichas: [
-    { slug: "huellas-felices-v2", variante: { slug: "huellas-felices-v1", texto: "Versión sobria" },
-      video: "veterinarias", sector: "Veterinarias", categoria: "Salud", demo: "Huellas Felices",
+    { slug: "huellas-felices-v2", video: "veterinarias", sector: "Veterinarias", categoria: "Salud", demo: "Huellas Felices",
       puntos: ["Huella 3D hecha de partículas", "Urgencias 24 h con reloj «abierto ahora»", "Cita por WhatsApp con el mensaje escrito"] },
+    { slug: "huellas-felices-v1", video: "veterinarias-sobria", sector: "Veterinarias (versión sobria)", categoria: "Salud", demo: "Huellas Felices",
+      puntos: ["Huella 3D sobre un diseño claro y tranquilo", "Urgencias 24 h a la vista", "Formulario que abre WhatsApp con el mensaje escrito"] },
     { slug: "casa-molar", video: "odontologia", sector: "Odontología", categoria: "Salud", demo: "Casa Molar",
       puntos: ["Diente 3D que se abre por capas", "Precios de referencia explicados", "Cita para toda la familia por WhatsApp"] },
     { slug: "alisio", video: "aire-acondicionado", sector: "Aire acondicionado", categoria: "Servicios", demo: "Alisio",
