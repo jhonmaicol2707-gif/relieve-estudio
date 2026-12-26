@@ -1,5 +1,5 @@
 /* sitio.css — VISTA: diseño de Kelvara (proyecto de muestra).
- * Concepto: de 6.500 K a 2.700 K. Acto I (lanzamientos): tinta + acento voltaje. Acto II (Navidad): papel + brasa.
+ * Concepto: de 6.500 K a 2.700 K. Acto I (lanzamientos): tinta + acento voltaje. Acto II (para quién): papel + brasa.
  * Pareja tipográfica: Archivo variable (expandida en titulares) + IBM Plex Mono (voz técnica).
  */
 
@@ -53,8 +53,8 @@
   --cine-radio: var(--radio);
 }
 
-/* Acto II · Navidad · 2.700 K (lo pone data-cine-tema="navidad" mientras el acto ocupa el centro) */
-html[data-tema="navidad"] {
+/* Acto II · Para quién · 2.700 K (lo pone data-cine-tema="calido" mientras el acto ocupa el centro) */
+html[data-tema="calido"] {
   --fondo: #F4EEE4;
   --superficie: #FFFAF2;
   --superficie-2: #EBE3D6;
@@ -144,7 +144,7 @@ main, .pie { overflow-x: clip; }
 .nav__logo { width: 26px; height: 26px; fill: var(--acento); transition: fill .8s; }
 .nav__temp { font-family: var(--fuente-mono); font-weight: 500; font-size: .66rem; letter-spacing: .08em; font-stretch: 100%; color: var(--texto-suave); border: 1px solid var(--linea); border-radius: 999px; padding: .2em .6em; }
 .nav__temp::before { content: "6.500 K"; }
-html[data-tema="navidad"] .nav__temp::before { content: "2.700 K"; }
+html[data-tema="calido"] .nav__temp::before { content: "2.700 K"; }
 .nav__menu { display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); font-size: .93rem; }
 .nav__menu > a:not(.boton) { color: var(--texto-suave); }
 .nav__menu > a:not(.boton):hover { color: var(--texto); }
@@ -187,7 +187,6 @@ html[data-tema="navidad"] .nav__temp::before { content: "2.700 K"; }
 .cuenta__titulo { font-size: var(--t-mono); color: var(--texto-suave); margin-bottom: .35rem; }
 .cuenta__cifras { font-size: clamp(1rem, .9rem + .5vw, 1.35rem); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--texto); }
 .cuenta__cifras b { font-weight: 500; color: var(--acento); }
-.cuenta[hidden] { display: none; }
 
 /* Categorías */
 .categoria { min-height: 88vh; min-height: 88svh; display: grid; align-content: center; }
@@ -286,12 +285,12 @@ html:not(.cine-listo) .cine-horizontal__pista > * { scroll-snap-align: start; }
 .chat figcaption { padding: .9rem 1.2rem; border-top: 1px solid var(--linea); font-family: var(--fuente-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave); }
 [data-vista-mensaje] { transition: opacity .25s; }
 
-/* ============================================================ 10. Acto II · Navidad */
-.navidad { padding-top: var(--seccion); padding-bottom: clamp(3rem, 6vw, 5rem); }
-.navidad__titulo { font-size: var(--t-gigante); font-stretch: 125%; font-weight: 850; letter-spacing: -.045em; line-height: .9; max-width: 15ch; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
-.navidad__pie { display: grid; gap: 2rem; align-items: end; border-top: 1px solid var(--linea); padding-top: 1.6rem; }
-.navidad__pie > p { color: var(--texto-suave); font-size: 1.1rem; }
-.cuenta--navidad .cuenta__cifras { font-size: clamp(1.2rem, 1rem + 1vw, 1.9rem); }
+/* ============================================================ 10. Acto II · Para quién */
+.calido { padding-top: var(--seccion); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.calido__titulo { font-size: var(--t-gigante); font-stretch: 125%; font-weight: 850; letter-spacing: -.045em; line-height: .9; max-width: 15ch; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.calido__pie { display: grid; gap: 2rem; align-items: end; border-top: 1px solid var(--linea); padding-top: 1.6rem; }
+.calido__pie > p { color: var(--texto-suave); font-size: 1.1rem; }
+.cuenta--calido .cuenta__cifras { font-size: clamp(1.2rem, 1rem + 1vw, 1.9rem); }
 
 .regalos { padding-bottom: var(--seccion); padding-top: 0; }
 .regalos__titulo { font-stretch: 116%; margin-bottom: 2.5rem; max-width: 16ch; }
@@ -305,11 +304,11 @@ html:not(.cine-listo) .cine-horizontal__pista > * { scroll-snap-align: start; }
 .regalo > p:not(.regalo__para) { color: var(--texto-suave); }
 .regalo .boton { margin-top: auto; align-self: flex-start; }
 .regalo__para { font-family: var(--fuente-mono); font-size: var(--t-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--acento); font-weight: 500; }
-html[data-tema="navidad"] .regalo__para { color: #A8261A; }   /* brasa más oscura: contraste ≥ 4.5 en texto pequeño */
+html[data-tema="calido"] .regalo__para { color: #A8261A; }   /* brasa más oscura: contraste ≥ 4.5 en texto pequeño */
 .regalo--grande { background: var(--texto); color: var(--fondo); border-color: transparent; }
 .regalo--grande h3 { font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.8rem); font-stretch: 118%; }
 .regalo--grande > p:not(.regalo__para) { color: color-mix(in srgb, var(--fondo) 75%, var(--texto)); }
-.regalo--grande .regalo__para, html[data-tema="navidad"] .regalo--grande .regalo__para { color: var(--apoyo); }
+.regalo--grande .regalo__para, html[data-tema="calido"] .regalo--grande .regalo__para { color: var(--apoyo); }
 .regalo--nota { background: transparent; border-style: dashed; border-color: var(--linea-fuerte); }
 
 /* ============================================================ 11. Preguntas */
@@ -325,7 +324,7 @@ html[data-tema="navidad"] .regalo__para { color: #A8261A; }   /* brasa más oscu
 .preguntas details p { color: var(--texto-suave); padding-bottom: 1.4rem; }
 .preguntas details a { text-decoration: underline; text-underline-offset: 3px; color: var(--texto); }
 
-/* ============================================================ 12. Cierre (nieve → regalo) */
+/* ============================================================ 12. Cierre (puntos → regalo) */
 .cierre { position: relative; padding: 0; }
 .cierre__escena { z-index: 0; color: #D9361E; --l3d-1: #D9361E; --l3d-2: #E8A23A; --l3d-3: #7A1E10; }
 .cierre__escena::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, var(--fondo) 0%, color-mix(in srgb, var(--fondo) 60%, transparent) 36%, transparent 62%); }
@@ -333,7 +332,7 @@ html[data-tema="navidad"] .regalo__para { color: #A8261A; }   /* brasa más oscu
 .respaldo-regalo { position: absolute; left: 10%; top: 50%; width: min(36vw, 440px); transform: translateY(-50%); color: var(--acento); }
 .cierre__pasos { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100svh; }
 .cierre__paso { min-height: 100vh; min-height: 100svh; display: grid; padding-inline: var(--margen); }
-.cierre__paso--nieve { align-content: center; justify-items: end; min-height: 90svh; }
+.cierre__paso--puntos { align-content: center; justify-items: end; min-height: 90svh; }
 .cierre__grande { font-family: var(--fuente-titulo); font-weight: 900; font-stretch: 125%; font-size: var(--t-gigante); line-height: .9; letter-spacing: -.045em; text-align: right; max-width: none; }
 .cierre__paso--accion { align-content: center; justify-items: end; }
 .cierre__caja { max-width: 32rem; }
@@ -403,7 +402,7 @@ html[data-tema="navidad"] .regalo__para { color: #A8261A; }   /* brasa más oscu
 
   .cierre__escena::after { background: linear-gradient(180deg, transparent 0%, transparent 34%, color-mix(in srgb, var(--fondo) 80%, transparent) 58%, var(--fondo) 80%); }
   .respaldo-regalo { left: 50%; top: 28%; width: 60vw; transform: translate(-50%, -50%); }
-  .cierre__paso--nieve { justify-items: start; align-content: end; padding-bottom: 6rem; min-height: 100svh; }
+  .cierre__paso--puntos { justify-items: start; align-content: end; padding-bottom: 6rem; min-height: 100svh; }
   .cierre__grande { text-align: left; font-stretch: 112%; font-size: clamp(2.4rem, 1rem + 8vw, 3.4rem); }
   .cierre__paso--accion { justify-items: stretch; align-content: end; padding-bottom: 6rem; }
   .cierre__caja { background: var(--velo); border: 1px solid var(--linea); border-radius: var(--radio); padding: 1.4rem; }
@@ -423,8 +422,8 @@ html[data-tema="navidad"] .regalo__para { color: #A8261A; }   /* brasa más oscu
 /* ============================================================ 15. Tableta y escritorio */
 @media (min-width: 720px) {
   .como__rejilla { grid-template-columns: 1.1fr .9fr; }
-  .navidad__pie { grid-template-columns: 1fr auto; }
-  .navidad__pie .cuenta { text-align: right; }
+  .calido__pie { grid-template-columns: 1fr auto; }
+  .calido__pie .cuenta { text-align: right; }
   .bento { grid-template-columns: repeat(2, 1fr); }
   .regalo--grande, .regalo--nota { grid-column: 1 / -1; }
   .preguntas__rejilla { grid-template-columns: .8fr 1.2fr; }
@@ -450,6 +449,8 @@ html[data-tema="navidad"] .regalo__para { color: #A8261A; }   /* brasa más oscu
 
 /* Tableta: el menú cabe en una sola línea */
 @media (min-width: 720px) and (max-width: 1023px) {
+  .pie__rejilla { grid-template-columns: 1fr 1fr; align-items: start; }   /* el logotipo ocupa la fila: con tres columnas la última se salía */
+  .pie__marca { grid-column: 1 / -1; }
   .nav { white-space: nowrap; }
   .nav__temp { display: none; }
   .nav__menu { gap: .85rem; font-size: .84rem; }

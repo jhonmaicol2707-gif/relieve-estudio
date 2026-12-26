@@ -66,37 +66,6 @@
     });
   }
 
-  /** Cuenta atrás honesta: solo hacia las fechas reales de datos.js; "Hoy" el mismo día; desaparece cuando pasan. */
-  function cuentas() {
-    var cal = (S.calendario || []).map(function (e) {
-      var p = e.fecha.split("-").map(Number), ini = new Date(p[0], p[1] - 1, p[2], 0, 0, 0);
-      return { nombre: e.nombre, ini: ini, fin: new Date(p[0], p[1] - 1, p[2] + 1, 0, 0, 0) };
-    });
-    var cajas = L.todos("[data-cuenta]");
-    if (!cajas.length || !cal.length) return;
-    function dos(n) { return (n < 10 ? "0" : "") + n; }
-    function fechaCorta(d) {
-      var dia = d.toLocaleDateString("es", { weekday: "long" });
-      return dia + " " + dos(d.getDate()) + "." + dos(d.getMonth() + 1) + "." + d.getFullYear();
-    }
-    function pintar() {
-      var ahora = new Date();
-      cajas.forEach(function (caja) {
-        var solo = caja.getAttribute("data-cuenta-solo");
-        var ev = cal.filter(function (e) { return (!solo || e.nombre === solo) && ahora < e.fin; })[0];
-        if (!ev) { caja.hidden = true; return; }
-        var titulo = caja.querySelector("[data-cuenta-nombre]"), cifras = caja.querySelector("[data-cuenta-cifras]");
-        titulo.textContent = ev.nombre + " · " + fechaCorta(ev.ini);
-        if (ahora >= ev.ini) { cifras.textContent = "Hoy es " + ev.nombre; return; }
-        var s = Math.floor((ev.ini - ahora) / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600),
-            m = Math.floor(s % 3600 / 60), sg = s % 60;
-        cifras.innerHTML = "Faltan <b>" + dos(d) + "</b> d · <b>" + dos(h) + "</b> h · <b>" + dos(m) + "</b> min · <b>" + dos(sg) + "</b> s";
-      });
-    }
-    pintar();
-    setInterval(pintar, 1000);
-  }
-
   /** Barra fija del móvil: se aparta mientras un botón principal ([data-aparta-barra]) está a la vista. */
   function barra() {
     var zonas = L.todos("[data-aparta-barra]");
@@ -117,7 +86,6 @@
     L.seguro(datos, "datos");
     L.seguro(enlaces, "enlaces");
     L.seguro(vistaMensaje, "vista del mensaje");
-    L.seguro(cuentas, "cuenta atrás");
     L.seguro(barra, "barra móvil");
     L.seguro(anio, "anio");
   }

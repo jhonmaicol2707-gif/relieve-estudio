@@ -2,7 +2,7 @@
  *
  * Idea: la caja negra de los lanzamientos. Miles de puntos forman un cubo y, mientras pasan los textos del relato,
  * se despiezan en las siluetas 3D de las categorías del año (plegable, auriculares, reloj, consola, gafas).
- * En el cierre de Navidad los mismos puntos caen como nieve y se cierran en una caja de regalo.
+ * En el cierre los mismos puntos flotan sueltos y se cierran en una caja de regalo.
  *
  * Diferencias con la escena "siluetas" de la skill (problema conocido 4):
  *   - La forma la decide QUÉ PASO DE TEXTO está en el centro de la pantalla (opción "pasos"), no el scroll de toda

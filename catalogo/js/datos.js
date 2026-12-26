@@ -25,7 +25,7 @@ window.CATALOGO = {
     { slug: "nacar", video: "belleza", sector: "Belleza y uñas", categoria: "Comida y belleza", demo: "Nácar",
       puntos: ["Frasco de esmalte 3D por capas", "Precios y duraciones claros", "Reserva: servicio, día y franja"] },
     { slug: "kelvara", video: "tienda-tecnologia", sector: "Tienda de tecnología", categoria: "Tiendas", demo: "Kelvara",
-      puntos: ["Productos presentados como lanzamientos", "Precio por WhatsApp en cada producto", "Regalos de Navidad por persona"] },
+      puntos: ["Productos presentados como lanzamientos", "Precio por WhatsApp en cada producto", "Catálogo ordenado por persona"] },
     { slug: "cuadra", video: "software-gestion", sector: "Software de gestión", categoria: "Software", demo: "Cuadra",
       puntos: ["Panel de cristal 3D por capas", "Pestañas: empresas o contadores", "Agenda de demo por WhatsApp"] },
     { slug: "nodo-analytics", video: "startups-software", sector: "Startups de software e IA", categoria: "Software", demo: "Nodo Analytics",
