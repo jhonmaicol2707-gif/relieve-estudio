@@ -1,0 +1,32 @@
+/* color.css — el color de Nácar: esmalte naranja vivo. Se carga después de editorial.css.
+ * Para cambiar el color de toda la página bastan estas variables; el frasco se cambia en _trabajo/blender/viaje.py. */
+:root {
+  --neon: #FF6A1A;            /* botones y lo elegido; encima, texto --tinta */
+  --ciruela-3: #AF3000;       /* texto y enlaces naranjas sobre claro */
+  --arena: #E6C1AF;           /* pared del render: debe coincidir con el borde de la secuencia */
+  --tinta: #22130C; --ciruela-0: #22130C; --ciruela: #22130C; --ciruela-2: #3A2116; --tinta-suave: #5E3B2B;
+  --nacar: #FDF1E8; --papel: #FFF9F4; --rosa: #FFD9C2; --rosa-suave: #FFD9C2; --claro: #FFF6EF; --claro-suave: #E2CDC0;
+  --oro: var(--neon); --oro-claro: #FF9A5E; --oro-texto: #AF3000; --linea: rgb(34 19 12 / .2);
+  --l3d-1: #FFD9C2; --l3d-2: #FF6A1A; --l3d-3: #AF3000; --l3d-4: #FFF6EF;
+}
+.viaje { --fondo-boton: var(--neon); }
+.viaje h1 em, .viaje h2 em { color: #A32C00; }
+.viaje .boton:not(.boton--linea), .nav__cita { background: var(--neon); border-color: var(--neon); color: var(--tinta); }
+
+/* reservas y contacto: claros, con el naranja en lo que se toca */
+.reservar, .contacto {
+  --claro: var(--tinta); --claro-suave: #5A3221; --texto: var(--tinta); --texto-suave: #5A3221; --linea: rgb(34 19 12 / .28);
+  --oro: #AF3000; --oro-claro: #AF3000; --acento: var(--neon); --sobre-acento: var(--tinta); --foco: var(--tinta);
+}
+.reservar { background: var(--rosa); }
+.contacto { background: var(--neon); --oro: var(--tinta); --oro-claro: var(--tinta); --claro-suave: var(--tinta); --texto-suave: var(--tinta); }
+.contacto::before { display: none; }
+.opcion:has(input:checked), .dia:has(input:checked) { background: var(--neon); border-color: var(--tinta); color: var(--tinta); }
+.opcion:has(input:checked) small, .dia:has(input:checked) small, .dia:has(input:checked) span { color: var(--tinta); }
+.opcion input { accent-color: var(--tinta); }
+.campo--oscuro input { background: rgb(255 255 255 / .45) !important; }
+.pie { background: var(--tinta); }
+
+/* portada quieta (movimiento reducido): el borde de la imagen se funde con la pared, sin corte recto */
+@media (min-width: 540px) { .l3d-reducido .cine-secuencia__poster { -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); } }
+@media (max-width: 539px) { .l3d-reducido .cine-secuencia__poster { -webkit-mask-image: linear-gradient(0deg, transparent, #000 16%); mask-image: linear-gradient(0deg, transparent, #000 16%); } }
