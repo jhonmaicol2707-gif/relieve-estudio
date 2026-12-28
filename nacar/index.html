@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Nácar — PROYECTO DE MUESTRA (marca inventada; precios = rangos de referencia del mercado con su fuente).
+<!-- Nácar, edición editorial (2026-12-28; versión renovada) — PROYECTO DE MUESTRA (marca inventada; precios = rangos de referencia del mercado con su fuente).
      Sin cursor propio: público amplio que reserva desde el celular (references/cinematografia.md §7). -->
 <html lang="es-CO" data-cine-entrada="Nácar">
 <head>
@@ -9,7 +9,7 @@
   <script>try{var h=document.documentElement;if(h.hasAttribute("data-cine-entrada")&&!sessionStorage.getItem("cine-entro")&&!/[?&]qa=/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("cine-pre")}catch(e){}</script>
   <title>Nácar · Estudio de belleza en Medellín: cabello, uñas y mirada</title>
   <meta name="description" content="Demo de estudio de belleza en Medellín: color, keratina, uñas en gel, cejas y pestañas. Precios de referencia con fuente y reserva por WhatsApp en un minuto.">
-  <meta name="theme-color" content="#2A1520">
+  <meta name="theme-color" content="#CDBAAF">
   <!-- Muestra: que no aparezca en Google. Quitar esta línea el día de publicar la web real. -->
   <meta name="robots" content="noindex">
   <!-- Sin dominio todavía: sin canonical y og:image relativa (pendiente para el día de publicar). -->
@@ -22,11 +22,12 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-  <link rel="stylesheet" href="css/fuentes.css?v=20261120">
+  <link rel="stylesheet" href="css/fuentes.css?v=20261228">
 
-  <link rel="stylesheet" href="css/base.css?v=20261120">
-  <link rel="stylesheet" href="css/cine.css?v=20261120">
-  <link rel="stylesheet" href="css/sitio.css?v=20261120">
+  <link rel="stylesheet" href="css/base.css?v=20261228">
+  <link rel="stylesheet" href="css/cine.css?v=20261228">
+  <link rel="stylesheet" href="css/sitio.css?v=20261228">
+  <link rel="stylesheet" href="css/editorial.css?v=20261228b">
 
   <script type="application/ld+json">
   {
@@ -65,10 +66,10 @@
       <svg class="marca__simbolo" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><use href="#i-chispa"/></svg>
       Nácar</a>
     <nav class="nav__menu" id="menu" data-menu aria-label="Principal">
-      <a href="#servicios"><small>01</small> Servicios</a>
-      <a href="#precios"><small>02</small> Precios</a>
-      <a href="#estudio"><small>03</small> El estudio</a>
-      <a href="#contacto"><small>04</small> Contacto</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#precios">Precios</a>
+      <a href="#estudio">El estudio</a>
+      <a href="#contacto">Contacto</a>
       <a class="nav__wa" href="#contacto" data-enlace="telefono" data-respaldo="#contacto">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><use href="#i-tel"/></svg> Llamar al estudio</a>
     </nav>
@@ -79,82 +80,46 @@
 
   <main id="contenido">
 
-    <!-- ============ ZONA FIJADA: portada → el frasco por capas → cierre (el frasco se abre con el scroll) ============ -->
-    <section class="zona" id="inicio" data-escena-zona data-cine-tema="oscuro" aria-label="Portada">
-      <div class="zona__escena l3d-pegada l3d-escena" aria-hidden="true">
-        <div class="l3d-respaldo"></div>
-        <!-- El frasco: render propio en Blender (_trabajo/blender/frasco.py), foto entera + 3 capas recortadas.
-             La escena las mueve; sin JS se ve la foto entera. -->
-        <div class="capas-foto">
-          <div class="capas-foto__caja">
-            <img class="capas-foto__capa" data-capa="0" src="assets/img/producto/capa-0.webp" alt="" width="246" height="572" decoding="async">
-            <img class="capas-foto__capa" data-capa="1" src="assets/img/producto/capa-1.webp" alt="" width="88" height="621" decoding="async">
-            <img class="capas-foto__capa" data-capa="2" src="assets/img/producto/capa-2.webp" alt="" width="521" height="670" decoding="async">
-            <img class="capas-foto__entera" src="assets/img/producto/armada.webp" alt="" width="1000" height="2145" fetchpriority="high">
-          </div>
+    <!-- ============ VIAJE DE CÁMARA: el frasco cerrado → se abre → la gota (render propio, _trabajo/blender/viaje.py) ============ -->
+    <section class="viaje" id="inicio" aria-label="Portada" data-cine-secuencia="assets/secuencia/portada" data-cuadros="56" data-movil="assets/secuencia/portada/m" data-recorrido="3.6">
+      <img class="cine-secuencia__poster" src="assets/secuencia/portada/poster.webp" width="1200" height="1296" fetchpriority="high"
+           alt="Frasco de esmalte color ciruela con tapa de oro rosa sobre una base de piedra, con luz de ventana.">
+      <div class="cine-secuencia__texto" data-tramo="0 .28">
+        <p class="etiqueta">Estudio de belleza · Medellín</p>
+        <h1>El brillo se construye <em>por capas.</em></h1>
+        <p class="frase">Cabello, uñas y mirada. Sabes cuánto dura y cuánto cuesta antes de reservar.</p>
+        <div class="acciones">
+          <a class="boton boton--principal" href="#reservar">Reservar mi cita <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="enlace-fino" href="#precios">Ver precios</a>
         </div>
-        <canvas class="l3d-lienzo" data-escena="capas-foto" data-opciones='{"geo":{"aspecto":0.3805,"armada":0.4662,"capas":[[0.3631,0.6369,0.0667,0.3087],[0.4514,0.5486,0.3427,0.6053],[0.2104,0.7896,0.644,0.9272]]},"etiquetas":".capa-etiqueta","chispas":true,"chispasColor":["#F7D6E0","#FFFFFF"],"profundidad":40,"planos":{"ancho":[{"x":0.72,"y":0.55,"s":0.62},{"x":0.66,"y":0.5,"s":0.4},{"x":0.72,"y":0.53,"s":0.56}],"medio":[{"x":0.66,"y":0.62,"s":0.44},{"x":0.58,"y":0.42,"s":0.3},{"x":0.6,"y":0.42,"s":0.38}],"movil":[{"x":0.5,"y":0.77,"s":0.26},{"x":0.5,"y":0.3,"s":0.2},{"x":0.5,"y":0.3,"s":0.27}]}}'></canvas>
-        <!-- Etiquetas que la escena coloca junto a cada capa. El texto real está en el paso 2. -->
-        <ol class="capas" role="list">
-          <li class="capa-etiqueta" data-capa="0"><b>01</b><span>Escuchar</span></li>
-          <li class="capa-etiqueta" data-capa="1"><b>02</b><span>Técnica</span></li>
-          <li class="capa-etiqueta" data-capa="2"><b>03</b><span>Producto</span></li>
+      </div>
+      <div class="cine-secuencia__texto" data-tramo=".3 .66">
+        <p class="etiqueta">Cómo trabajamos</p>
+        <h2>Tres capas <em>en cada cita.</em></h2>
+        <ol class="ritual" role="list">
+          <li><b>1</b><span><strong>Escuchar</strong> Qué quieres y cuánto cuesta, antes de empezar</span></li>
+          <li><b>2</b><span><strong>Técnica</strong> Cada servicio con su tiempo, sin afanes</span></li>
+          <li><b>3</b><span><strong>Producto</strong> Qué usamos y cómo cuidarlo en casa</span></li>
         </ol>
       </div>
-
-      <div class="zona__pasos">
-        <article class="paso paso--portada">
-          <p class="etiqueta"><span data-cine-codigo>Estudio de belleza · Medellín</span></p>
-          <h1 class="portada__titulo" data-dividir>El brillo se construye <em>por capas.</em></h1>
-          <p class="portada__apoyo" data-revelar style="--i:5">Cabello, uñas y mirada en un mismo estudio. Mira cuánto dura y cuánto cuesta, elige tu día y reserva por WhatsApp.</p>
-          <div class="portada__acciones" data-revelar style="--i:7">
-            <a class="boton boton--principal" href="#reservar" data-iman="0.2">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><use href="#i-reloj"/></svg> Reservar mi cita</a>
-            <a class="boton boton--fantasma" href="#precios">Ver precios</a>
-          </div>
-          <ul class="portada__modos" role="list" data-revelar style="--i:9">
-            <li><b>01</b> Cabello y color</li>
-            <li><b>02</b> Uñas</li>
-            <li><b>03</b> Cejas y pestañas</li>
-          </ul>
-        </article>
-
-        <article class="paso paso--capas" aria-labelledby="capas-titulo">
-          <div class="paso__tarjeta">
-            <p class="etiqueta"><span data-cine-codigo>Cómo trabajamos</span></p>
-            <h2 id="capas-titulo" data-dividir>Tres capas en cada cita.</h2>
-            <ol class="ritual" role="list" data-revelar-grupo>
-              <li data-revelar><b>01</b><span><strong>Escuchar</strong> Qué quieres, qué se puede y cuánto cuesta, antes de empezar</span></li>
-              <li data-revelar><b>02</b><span><strong>Técnica</strong> Cada servicio con el tiempo que necesita, sin afanes</span></li>
-              <li data-revelar><b>03</b><span><strong>Producto</strong> Te decimos qué usamos y cómo cuidarlo en casa</span></li>
-            </ol>
-          </div>
-        </article>
-
-        <article class="paso paso--cierre" aria-labelledby="cierre-titulo">
-          <div class="paso__tarjeta">
-            <p class="etiqueta"><span data-cine-codigo>Tu turno</span></p>
-            <h2 id="cierre-titulo" data-dividir>Elige servicio, día y franja. Nosotras confirmamos.</h2>
-            <p data-revelar>El reservador suma la duración y el rango de precio, y te abre WhatsApp con todo escrito.</p>
-            <a class="boton boton--principal" href="#reservar" data-revelar>Ir al reservador
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><use href="#i-flecha"/></svg></a>
-          </div>
-        </article>
+      <div class="cine-secuencia__texto" data-tramo=".68 1">
+        <p class="etiqueta">Tu turno</p>
+        <h2>Tú eliges el día. <em>Nosotras, el detalle.</em></h2>
+        <p class="frase">Marca servicio, día y franja: WhatsApp se abre con todo escrito.</p>
+        <div class="acciones">
+          <a class="boton boton--principal" href="#reservar">Armar mi cita <span class="flecha" aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
 
-    <!-- ============ CINTA ============ -->
-    <div class="cinta" aria-hidden="true">
-      <div class="cinta__pista" data-cine-cinta="50">
-        <span>Color</span><i>✦</i><span>Keratina</span><i>✦</i><span>Uñas en gel</span><i>✦</i><span>Pedicura</span><i>✦</i><span>Cejas</span><i>✦</i><span>Pestañas</span><i>✦</i>
-      </div>
-    </div>
-
     <!-- ============ MANIFIESTO ============ -->
-    <section class="manifiesto-seccion" aria-label="Nuestra forma de trabajar">
-      <div class="contenedor">
-        <p class="etiqueta etiqueta--tinta"><span data-cine-codigo>Antes de sentarte</span></p>
-        <p class="manifiesto" data-cine-leer>Sabes cuánto dura y cuánto cuesta antes de sentarte. Lo único que eliges tú es el día.</p>
+    <section class="manifiesto-seccion" aria-labelledby="manifiesto-titulo">
+      <div class="contenedor manifiesto-rejilla">
+        <h2 id="manifiesto-titulo" class="titulo-grande" data-revelar>Sin sorpresas <em>al pagar.</em></h2>
+        <div data-revelar>
+          <p>Sabes cuánto dura y cuánto cuesta antes de sentarte. Lo único que eliges tú es el día.</p>
+          <a class="enlace-fino" href="#precios">Ver precios y tiempos <span class="flecha" aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
 
@@ -162,7 +127,7 @@
     <section class="servicios" id="servicios" aria-labelledby="servicios-titulo">
       <div class="contenedor">
         <header class="cabecera">
-          <p class="etiqueta etiqueta--tinta"><span data-cine-codigo>01 · Servicios</span></p>
+          <p class="etiqueta etiqueta--tinta"><span>Servicios</span></p>
           <h2 id="servicios-titulo" class="titulo-grande" data-dividir>Tres mundos, <em>un mismo cuidado.</em></h2>
           <p class="cabecera__apoyo" data-revelar>Puedes reservar uno solo o combinarlos en la misma visita: el reservador suma el tiempo para que no te quedes corta.</p>
         </header>
@@ -175,7 +140,7 @@
               <figcaption class="rotulo-ia">Imagen generada con IA, ilustrativa</figcaption>
             </figure>
             <div class="mundo__texto">
-              <p class="mundo__num">01</p>
+              
               <h3>Cabello y color</h3>
               <p>Corte, cepillado, color, decoloración, keratina e hidratación. El color empieza con una conversación y, si es tu primera vez, con una prueba de sensibilidad.</p>
               <ul class="chips" role="list"><li>Corte</li><li>Color</li><li>Keratina</li><li>Hidratación</li></ul>
@@ -190,7 +155,7 @@
               <figcaption class="rotulo-ia">Imagen generada con IA, ilustrativa</figcaption>
             </figure>
             <div class="mundo__texto">
-              <p class="mundo__num">02</p>
+              
               <h3>Uñas</h3>
               <p>Manicura tradicional y en gel, pedicura y pedicura spa. Limas y palitos de un solo uso, y herramientas metálicas esterilizadas entre clienta y clienta.</p>
               <ul class="chips" role="list"><li>Gel</li><li>Tradicional</li><li>Pedicura</li><li>Spa</li></ul>
@@ -205,7 +170,7 @@
               <figcaption class="rotulo-ia">Imagen generada con IA, ilustrativa</figcaption>
             </figure>
             <div class="mundo__texto">
-              <p class="mundo__num">03</p>
+              
               <h3>Cejas, pestañas y piel</h3>
               <p>Diseño de cejas con hilo o tinte, relleno de pestañas y limpieza facial. Buscamos que se vea tuyo, no copiado de un filtro.</p>
               <ul class="chips" role="list"><li>Cejas</li><li>Pestañas</li><li>Facial</li></ul>
@@ -221,7 +186,7 @@
       <div class="contenedor">
         <header class="cabecera cabecera--doble">
           <div>
-            <p class="etiqueta etiqueta--tinta"><span data-cine-codigo>02 · Precios y tiempos</span></p>
+            <p class="etiqueta etiqueta--tinta"><span>Precios y tiempos</span></p>
             <h2 id="precios-titulo" class="titulo-grande" data-dividir>Cuánto cuesta y <em>cuánto dura.</em></h2>
           </div>
           <p class="cabecera__apoyo" data-revelar>Rangos del mercado colombiano en 2026, cada uno con su fuente, y la duración aproximada de cada servicio. <strong>Son referencias, no tarifas de Nácar.</strong></p>
@@ -266,7 +231,7 @@
       <div class="contenedor">
         <header class="cabecera cabecera--doble">
           <div>
-            <p class="etiqueta"><span data-cine-codigo>03 · Reserva en un minuto</span></p>
+            <p class="etiqueta"><span>Reserva en un minuto</span></p>
             <h2 id="reservar-titulo" class="titulo-grande" data-dividir>Arma tu cita.</h2>
           </div>
           <p class="cabecera__apoyo" data-revelar>Marca uno o varios servicios, elige el día y la franja que te sirven. Te abrimos WhatsApp con todo escrito y te respondemos con la hora exacta.</p>
@@ -340,7 +305,7 @@
           <figcaption class="rotulo-ia">Imagen generada con IA, ilustrativa</figcaption>
         </figure>
         <div class="estudio__texto">
-          <p class="etiqueta etiqueta--tinta"><span data-cine-codigo>04 · El estudio</span></p>
+          <p class="etiqueta etiqueta--tinta"><span>El estudio</span></p>
           <h2 id="estudio-titulo" class="titulo-grande" data-dividir>Higiene que <em>se ve.</em></h2>
           <p class="cabecera__apoyo" data-revelar>En Colombia, los salones de belleza siguen un manual de bioseguridad (<a href="https://normas.cra.gov.co/gestor/docs/resolucion_minproteccion_2827_2006.htm" target="_blank" rel="noopener">Resolución 2827 de 2006</a>) que vigila la Secretaría de Salud. Estos son los gestos que puedes ver en tu cita:</p>
           <ul class="higiene" role="list" data-revelar-grupo>
@@ -366,7 +331,7 @@
     <section class="preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
       <div class="contenedor preguntas__rejilla">
         <header class="cabecera">
-          <p class="etiqueta etiqueta--tinta"><span data-cine-codigo>05 · Preguntas</span></p>
+          <p class="etiqueta etiqueta--tinta"><span>Preguntas</span></p>
           <h2 id="preguntas-titulo" class="titulo-grande" data-dividir>Antes de tu cita.</h2>
         </header>
         <div data-revelar>
@@ -398,7 +363,7 @@
     <section class="contacto" id="contacto" data-cine-tema="oscuro" aria-labelledby="contacto-titulo">
       <div class="contenedor contacto__rejilla">
         <div class="contacto__texto">
-          <p class="etiqueta"><span data-cine-codigo>06 · Contacto</span></p>
+          <p class="etiqueta"><span>Contacto</span></p>
           <h2 id="contacto-titulo" class="contacto__titulo" data-dividir>¿Dudas? <em>Pregúntanos.</em></h2>
           <p data-revelar>Escríbenos lo que quieras saber antes de reservar, o llámanos y lo resolvemos en un momento.</p>
           <a class="contacto__llamar" href="#contacto" data-enlace="telefono" data-respaldo="#contacto" data-revelar>
@@ -461,7 +426,7 @@
   </main>
 
   <!-- ============ PIE ============ -->
-  <footer class="pie">
+  <footer class="pie" data-cine-tema="oscuro">
     <div class="contenedor">
       <div class="pie__rejilla">
         <div>
@@ -494,11 +459,9 @@
     </a>
   </div>
 
-  <script defer src="lib/three.min.js"></script>
-  <script defer src="js/datos.js?v=20261120"></script>
-  <script defer src="js/motor.js?v=20261120"></script>
-  <script defer src="js/cine.js?v=20261120"></script>
-  <script defer src="js/escena.js?v=20261120"></script>
-  <script defer src="js/app.js?v=20261120p"></script>
+  <script defer src="js/datos.js?v=20261228"></script>
+  <script defer src="js/motor.js?v=20261228"></script>
+  <script defer src="js/cine.js?v=20261228"></script>
+  <script defer src="js/app.js?v=20261228p"></script>
 </body>
 </html>

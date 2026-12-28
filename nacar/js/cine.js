@@ -318,6 +318,96 @@
     L.alScroll(null, function (p) { barras.forEach(function (b) { b.style.setProperty("--p", p.toFixed(4)); }); });
   }
 
+  // ------------------------------------------------------------------ 13. Viaje de camara con el scroll
+  // <section data-cine-secuencia="assets/secuencia/portada" data-cuadros="72" data-movil="…/m" data-recorrido="3.5">
+  //   <img class="cine-secuencia__poster" …>  <div class="cine-secuencia__texto" data-tramo="0 .3">…</div> …
+  // Los fotogramas (001.webp…) los genera scripts/secuencia.py. Sin esta funcion se ven el poster y los textos seguidos.
+  function secuencias() {
+    var red = navigator.connection || {};
+    if (reducido || red.saveData || /2g/.test(red.effectiveType || "")) return;
+    todos("[data-cine-secuencia]").forEach(function (sec) {
+      var total = parseInt(sec.getAttribute("data-cuadros"), 10) || 0;
+      var poster = sec.querySelector(".cine-secuencia__poster");
+      if (total < 2 || !poster) return;
+      var vertical = win.matchMedia("(max-width: 760px)").matches && sec.getAttribute("data-movil");
+      var carpeta = (vertical || sec.getAttribute("data-cine-secuencia")).replace(/\/$/, "");
+      var textos = todos(".cine-secuencia__texto", sec).map(function (el) {
+        var t = (el.getAttribute("data-tramo") || "0 1").trim().split(/\s+/).map(Number);
+        return { el: el, a: t[0], b: t[1] };
+      });
+
+      var fijo = doc.createElement("div"); fijo.className = "cine-secuencia__fijo";
+      var lienzo = doc.createElement("canvas"); lienzo.className = "cine-secuencia__lienzo";
+      lienzo.setAttribute("aria-hidden", "true");
+      while (sec.firstChild) fijo.appendChild(sec.firstChild);
+      fijo.insertBefore(lienzo, poster.nextSibling);
+      sec.appendChild(fijo);
+      sec.classList.add("cine-secuencia");
+      sec.style.setProperty("--recorrido", parseFloat(sec.getAttribute("data-recorrido")) || 3.5);
+
+      var ctx = lienzo.getContext("2d"), cuadros = new Array(total), pintado = -1, suave = -1, sucio = true;
+
+      // Orden de carga: primero uno de cada ocho (ya se puede recorrer), luego los intermedios.
+      var orden = [], visto = {};
+      [8, 4, 2, 1].forEach(function (salto) {
+        for (var i = 0; i < total; i += salto) if (!visto[i]) { visto[i] = 1; orden.push(i); }
+      });
+      function cargar() {
+        if (!orden.length) return;
+        var i = orden.shift(), img = new Image();
+        img.decoding = "async";
+        img.onload = function () { cuadros[i] = img; sucio = true; cargar(); };
+        img.onerror = cargar;
+        img.src = carpeta + "/" + ("00" + (i + 1)).slice(-3) + ".webp";
+      }
+      function empezar() { for (var k = 0; k < 6; k++) cargar(); }
+      if ("IntersectionObserver" in win) {
+        var ojo = new IntersectionObserver(function (e) {
+          if (e.some(function (x) { return x.isIntersecting; })) { ojo.disconnect(); empezar(); }
+        }, { rootMargin: "150% 0px" });
+        ojo.observe(sec);
+      } else empezar();
+
+      function medir() {
+        var dpr = Math.min(win.devicePixelRatio || 1, vertical ? 1.5 : 1.75);
+        var w = Math.round(lienzo.clientWidth * dpr), h = Math.round(lienzo.clientHeight * dpr);
+        if (w && h && (w !== lienzo.width || h !== lienzo.height)) { lienzo.width = w; lienzo.height = h; sucio = true; }
+      }
+      medir(); win.addEventListener("resize", medir);
+
+      function cercano(n) {
+        for (var d = 0; d < total; d++) { if (cuadros[n - d]) return n - d; if (cuadros[n + d]) return n + d; }
+        return -1;
+      }
+      function pintar(n) {
+        var c = cercano(n);
+        if (c < 0 || (c === pintado && !sucio)) return;
+        var img = cuadros[c], W = lienzo.width, H = lienzo.height;
+        var e = Math.max(W / img.naturalWidth, H / img.naturalHeight);      // cubre, centrado
+        var w = img.naturalWidth * e, h = img.naturalHeight * e;
+        ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+        pintado = c; sucio = false;
+        sec.classList.add("cine-secuencia--lista");
+      }
+      L.alFrame(function (t, dt) {
+        var r = sec.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > win.innerHeight + 200) return;
+        var p = L.progresoDe(sec);
+        suave = suave < 0 || QA ? p : mezclar(suave, p, 1 - Math.pow(0.0006, dt));
+        pintar(Math.round(suave * (total - 1)));
+        textos.forEach(function (x) {
+          var m = 0.06;                                                     // margen de fundido
+          var entra = x.a <= 0 ? 1 : limitar((suave - x.a) / m, 0, 1);
+          var sale = x.b >= 1 ? 1 : limitar((x.b - suave) / m, 0, 1);
+          var o = Math.min(entra, sale);
+          x.el.style.opacity = o.toFixed(3);
+          x.el.style.transform = "translate3d(0," + ((1 - entra) * 36 - (1 - sale) * 36).toFixed(1) + "px,0)";
+          x.el.style.visibility = o < 0.02 ? "hidden" : "visible";          // fuera del teclado y del lector
+        });
+      });
+    });
+  }
+
   function iniciar() {
     seguro(entrada, "cine:entrada");
     quitarPre();   // por si la entrada falló
@@ -332,9 +422,10 @@
     seguro(focos, "cine:focos");
     seguro(temas, "cine:temas");
     seguro(progreso, "cine:progreso");
+    seguro(secuencias, "cine:secuencias");
     raiz.classList.add("cine-listo");
   }
 
-  window.L3DCine = { version: "1.0.0", velocidad: vel };
+  window.L3DCine = { version: "1.1.0", velocidad: vel };
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", iniciar); else iniciar();
 })();

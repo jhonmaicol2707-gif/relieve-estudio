@@ -23,7 +23,7 @@ window.CATALOGO = {
     { slug: "zampacalle", video: "comidas-rapidas", sector: "Comidas rápidas", categoria: "Comida y belleza", demo: "Zampacalle",
       puntos: ["Hamburguesa 3D que se arma por capas", "Carta con filtros que suma sola", "Pedido por WhatsApp con el total"] },
     { slug: "nacar", video: "belleza", sector: "Belleza y uñas", categoria: "Comida y belleza", demo: "Nácar",
-      puntos: ["Frasco de esmalte 3D por capas", "Precios y duraciones claros", "Reserva: servicio, día y franja"] },
+      puntos: ["Viaje de cámara 3D: del frasco a la gota", "Precios y duraciones claros", "Reserva: servicio, día y franja"] },
     { slug: "kelvara", video: "tienda-tecnologia", sector: "Tienda de tecnología", categoria: "Tiendas", demo: "Kelvara",
       puntos: ["Productos presentados como lanzamientos", "Precio por WhatsApp en cada producto", "Catálogo ordenado por persona"] },
     { slug: "cuadra", video: "software-gestion", sector: "Software de gestión", categoria: "Software", demo: "Cuadra",

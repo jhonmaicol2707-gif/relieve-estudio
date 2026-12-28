@@ -118,6 +118,21 @@
 /* ------------------------------------------------------------ 12. Progreso de lectura */
 [data-cine-progreso] { height: 2px; background: var(--cine-acento); transform: scaleX(var(--p, 0)); transform-origin: left; }
 
+/* ------------------------------------------------------------ 13. Viaje de cámara (data-cine-secuencia)
+   Sin JavaScript o con movimiento reducido: póster y textos seguidos. Con cine.js: plano fijo que avanza con el scroll.
+   Desde sitio.css: --cine-velo (degradado sobre la imagen) y el lugar de .cine-secuencia__texto. */
+.cine-secuencia__poster { width: 100%; max-height: 56svh; object-fit: cover; }
+.cine-secuencia__texto { padding: clamp(2rem, 6vw, 5rem) var(--margen, 5vw); }
+.cine-secuencia { position: relative; padding: 0 !important; height: calc(var(--recorrido, 3.5) * 100vh); height: calc(var(--recorrido, 3.5) * 100svh); }
+.cine-secuencia__fijo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.cine-secuencia .cine-secuencia__poster, .cine-secuencia__lienzo { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; }
+.cine-secuencia__lienzo { opacity: 0; transition: opacity .4s; }
+.cine-secuencia--lista .cine-secuencia__lienzo { opacity: 1; }
+.cine-secuencia__fijo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--cine-velo, linear-gradient(90deg, var(--cine-fondo), color-mix(in srgb, var(--cine-fondo) 55%, transparent) 45%, transparent 75%)); }
+.cine-secuencia .cine-secuencia__texto { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; will-change: transform, opacity; }
+.cine-secuencia .cine-secuencia__texto:not([data-tramo^="0 "]) { opacity: 0; }
+
 /* ------------------------------------------------------------ Movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   .cine-cortina { display: none; }

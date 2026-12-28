@@ -1,7 +1,7 @@
 /* sitio.css — VISTA: el diseño de Nácar (demo). Móvil primero.
  * Concepto: "El brillo se construye por capas" — un frasco de esmalte que se abre (tapa, pincel, frasco) y el
  * ritual de cada cita en tres capas. Portada y reservador en ciruela profunda (el frasco y el oro rosa brillan);
- * el resto en nácar cálido, con fotos en forma de arco (el espejo del estudio). Fraunces (titulares, itálica
+ * el resto en nácar cálido, con fotos en forma de arco (el espejo del estudio). Cormorant Garamond (titulares, itálica
  * suave) + Instrument Sans (texto, rótulos y cifras). Sin cursor propio (público amplio, móvil).
  *
  *   1. Tokens          5. Servicios (mundos), precios
@@ -43,7 +43,7 @@
   --l3d-3: #5A1F3A;
   --l3d-4: #F4ECE6;
 
-  --fuente-titulo: "Fraunces", Georgia, "Times New Roman", serif;
+  --fuente-titulo: "Cormorant Garamond", Georgia, serif;
   --fuente-texto: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --t-gigante: clamp(3rem, 1.5rem + 6.4vw, 7.2rem);
   --t-grande: clamp(2.3rem, 1.4rem + 3.6vw, 4.6rem);
@@ -190,77 +190,6 @@ html:not([data-tema="oscuro"]) .nav__menu a small { color: var(--oro-texto); }
   .nav__menu .nav__wa { display: none; }
 }
 
-/* ============================================================ 4b. Zona fijada: portada → frasco por capas → cierre */
-.zona { position: relative; padding: 0; background: var(--ciruela-0); color: var(--claro); margin-top: calc(-1 * var(--nav-alto)); }
-.zona::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: .05; background-image: var(--grano); mix-blend-mode: overlay; }
-.zona__escena { z-index: 0; pointer-events: none;
-  background: radial-gradient(48% 34% at 50% 76%, rgb(235 201 195 / .2), transparent 72%),
-              radial-gradient(70% 50% at 50% 100%, rgb(217 160 143 / .14), transparent 70%); }
-/* Sin JS o sin WebGL: el frasco entero, quieto. Solo mientras la escena NO esté viva (:not(.capas-foto-viva)):
-   si no, estas reglas pisan las de la escena y el frasco se va fuera de la pantalla (errores-aprendidos E1). */
-.zona__escena:not(.capas-foto-viva) .capas-foto__caja { bottom: 10%; width: min(24vw, 7rem); }
-.zona .capas-foto__entera { filter: drop-shadow(0 2rem 2.2rem rgb(0 0 0 / .55)) drop-shadow(0 0 2.4rem rgb(239 196 181 / .16)); }
-.zona .capas-foto-viva .capas-foto__capa { filter: drop-shadow(0 1.2rem 1.4rem rgb(0 0 0 / .5)) drop-shadow(0 0 1.4rem rgb(239 196 181 / .12)); }
-.zona__pasos { position: relative; z-index: 2; margin-top: -100vh; margin-top: -100svh; }
-.paso { min-height: 100vh; min-height: 100svh; display: grid; padding: calc(var(--nav-alto) + 1rem) var(--margen) 2rem; }
-.paso h2 { font-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.9rem); }
-
-.paso--portada { align-content: start; padding-top: calc(var(--nav-alto) + 1.4rem);
-  background: linear-gradient(180deg, rgb(30 15 23 / .95) 0%, rgb(30 15 23 / .8) 46%, rgb(30 15 23 / 0) 64%); }
-.portada__titulo { font-size: var(--t-gigante); line-height: .95; letter-spacing: -.03em; margin: .1em 0 1.1rem; max-width: 10ch; font-weight: 350; }
-.portada__titulo em { color: var(--oro-claro); }
-.portada__apoyo { max-width: 32rem; color: var(--claro-suave); font-size: clamp(1.02rem, .95rem + .35vw, 1.2rem); margin-bottom: 1.5rem; }
-.portada__acciones { display: flex; flex-wrap: wrap; gap: .7rem; margin-bottom: 1.4rem; }
-.zona .boton--principal { --acento: var(--oro); --sobre-acento: var(--ciruela); }
-.portada__acciones .boton--fantasma { color: var(--claro); }
-.portada__modos { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; padding: 0; font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--claro-suave); }
-.portada__modos b { color: var(--oro); font-weight: 600; margin-right: .25rem; }
-@media (max-width: 599px) { .portada__modos { display: none; } }   /* en móvil el frasco necesita ese sitio; la cinta ya lo dice */
-
-.paso--capas, .paso--cierre { align-content: end; padding-bottom: 1.25rem; }
-.paso__tarjeta {
-  max-width: 30rem; padding: 1.3rem 1.3rem 1.4rem; border-radius: var(--radio-grande);
-  background: rgb(30 15 23 / .84); border: 1px solid rgb(244 236 230 / .1);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-}
-.paso__tarjeta p { color: var(--claro-suave); margin-bottom: 1.2rem; }
-.paso__tarjeta h2 { margin-bottom: 1rem; }
-.ritual { display: grid; gap: .6rem; padding: 0; font-size: .94rem; line-height: 1.35; color: var(--claro-suave); }
-.ritual li { display: grid; grid-template-columns: 2.1rem 1fr; align-items: start; }
-.ritual b { font-weight: 600; color: var(--oro); }
-.ritual strong { display: block; font-family: var(--fuente-titulo); font-style: italic; font-weight: 400; font-size: 1.15rem; color: var(--claro); }
-
-/* Etiquetas que la escena pega a cada capa */
-.capas { position: absolute; inset: 0; margin: 0; padding: 0; z-index: 3; pointer-events: none; }
-.capa-etiqueta {
-  position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .45rem; opacity: 0; white-space: nowrap;
-  font-size: .76rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--claro);
-  will-change: transform, opacity;
-}
-.capa-etiqueta::before { content: ""; width: clamp(14px, 3vw, 46px); height: 1px; background: rgb(244 236 230 / .5); }
-.capa-etiqueta b { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--oro); color: var(--ciruela); font-weight: 600; font-size: .7rem; letter-spacing: 0; }
-.capa-etiqueta span { display: none; }
-.l3d-sin-3d .capas { display: none; }
-
-@media (min-width: 720px) {
-  .capa-etiqueta span { display: inline; padding: .25rem .6rem; border-radius: 999px; background: rgb(30 15 23 / .72); }
-}
-@media (min-width: 960px) {
-  .paso--portada { align-content: center; background: none; }
-  .paso--portada > * { max-width: 44rem; }
-  .paso--capas, .paso--cierre { align-content: center; }
-  .zona__escena:not(.capas-foto-viva) .capas-foto__caja { left: auto; right: 16%; bottom: auto; top: 54%; width: min(18vw, 28vh); transform: translateY(-50%); }
-  .zona__escena { background: radial-gradient(30% 50% at 72% 56%, rgb(235 201 195 / .2), transparent 72%),
-                               radial-gradient(26% 36% at 72% 82%, rgb(217 160 143 / .14), transparent 70%); }
-  .paso__tarjeta { padding: 1.8rem 1.8rem 2rem; }
-}
-
-/* ============================================================ 4c. Cinta y manifiesto */
-.cinta { position: relative; z-index: 3; padding: .8rem 0 .7rem; background: var(--rosa); color: var(--ciruela); border-block: 1px solid var(--linea); }
-.cinta__pista { font-family: var(--fuente-titulo); font-style: italic; font-weight: 300; letter-spacing: -.02em; font-size: clamp(2.2rem, 1.4rem + 4vw, 5rem); line-height: 1.1; }
-.cinta__pista span, .cinta__pista i { padding-inline: .3em; font-style: inherit; }
-.cinta__pista i { font-style: normal; font-size: .4em; vertical-align: .5em; color: var(--oro-texto); }
-
 .manifiesto-seccion { padding-block: clamp(5rem, 12vw, 10rem); }
 .manifiesto { max-width: 22ch; font-family: var(--fuente-titulo); font-weight: 350; letter-spacing: -.025em; font-size: clamp(1.9rem, 1.1rem + 3.6vw, 4.4rem); line-height: 1.08; }
 
@@ -298,7 +227,7 @@ html:not(.l3d-arrancado) .filtros { display: none; }
 .tabla-precios thead th { font-weight: 600; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-suave); background: var(--rosa-suave); }
 .tabla-precios tbody th { font-family: var(--fuente-titulo); font-weight: 400; font-size: 1.22rem; letter-spacing: -.01em; line-height: 1.2; }
 .tabla-precios tbody th small { display: block; margin-top: .2rem; font-family: var(--fuente-texto); font-size: .8rem; font-weight: 500; letter-spacing: 0; color: var(--tinta-suave); }
-.tabla-precios td { font-size: .98rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabla-precios td { font-size: .98rem; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 .tabla-precios td .pendiente { font-size: .95rem; }
 .tabla-precios__fuente, .tabla-precios td[data-rotulo="Fuente"] { font-size: .9rem; font-weight: 400; color: var(--tinta-suave); white-space: normal; }
 .tabla-precios__fuente a { text-decoration: underline; text-decoration-color: rgb(42 21 32 / .3); text-underline-offset: .2em; }
@@ -379,12 +308,12 @@ html:not(.l3d-arrancado) .filtros { display: none; }
 .ticket__marca span { font-family: var(--fuente-texto); font-style: normal; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-suave); }
 .ticket__lista { display: grid; gap: .5rem; padding: 0; margin-bottom: 1rem; font-size: .95rem; }
 .ticket__lista li { display: flex; justify-content: space-between; gap: 1rem; }
-.ticket__lista li span:last-child { font-variant-numeric: tabular-nums; color: var(--tinta-suave); white-space: nowrap; }
+.ticket__lista li span:last-child { font-variant-numeric: lining-nums tabular-nums; color: var(--tinta-suave); white-space: nowrap; }
 .ticket__vacio { color: var(--tinta-suave); font-style: italic; }
 .ticket__datos { display: grid; gap: .45rem; padding-top: 1rem; border-top: 1.5px dashed var(--linea); margin-bottom: 1rem; }
 .ticket__datos div { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
 .ticket__datos dt { color: var(--tinta-suave); }
-.ticket__datos dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.ticket__datos dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
 .ticket__total { margin-top: .35rem; padding-top: .7rem; border-top: 1px solid var(--linea); }
 .ticket__total dd { font-family: var(--fuente-titulo); font-weight: 400; font-size: 1.35rem; color: var(--ciruela-3); }
 .ticket__falta { min-height: 1.5em; margin-bottom: .7rem; font-size: .88rem; color: var(--oro-texto); font-weight: 600; }
@@ -435,7 +364,7 @@ html:not(.l3d-arrancado) .filtros { display: none; }
 .contacto__llamar:hover { transform: translateY(-2px); }
 .contacto__llamar-icono { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--ciruela); color: var(--oro); flex: none; }
 .contacto__llamar small { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-.contacto__llamar b { font-family: var(--fuente-titulo); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem); font-variant-numeric: tabular-nums; }
+.contacto__llamar b { font-family: var(--fuente-titulo); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem); font-variant-numeric: lining-nums tabular-nums; }
 .contacto__llamar .pendiente { color: var(--ciruela); font-size: 1.1rem; }
 .contacto__datos { display: grid; gap: .9rem; padding: 0; }
 .contacto__datos li { display: flex; gap: .8rem; align-items: center; }

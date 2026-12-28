@@ -24,7 +24,8 @@
 
   var QA = parametro("qa");            // ?qa=0.5 → salta a esa fracción del scroll (revisión visual)
   var SIN_3D = parametro("sin3d") !== null;   // ?sin3d → fuerza el respaldo sin WebGL
-  var reducido = mm("(prefers-reduced-motion: reduce)");
+  // ?movimiento=1 → vista previa con movimiento aunque el sistema pida reducirlo (solo quien abra ese enlace)
+  var reducido = mm("(prefers-reduced-motion: reduce)") && parametro("movimiento") !== "1";
   var punteroFino = mm("(hover: hover) and (pointer: fine)");
   var tactil = mm("(pointer: coarse)");
 
